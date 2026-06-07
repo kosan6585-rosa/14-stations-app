@@ -1,0 +1,113 @@
+/* Base Reset & Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212; /* Deep dark background makes gold pop */
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    color: #f3e5ab; /* Soft gold text color */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Grid Layout - Responsive 1 column on mobile, more on larger screens */
+.stations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 10px;
+}
+
+/* Card Container */
+.station-card {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.station-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(212, 175, 55, 0.2); /* Subtle gold glow on hover */
+}
+
+/* The Beautiful Gold Frame */
+.gold-frame {
+    position: relative;
+    padding: 12px; /* Thick outer frame look */
+    background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+    border-radius: 8px;
+    box-shadow: 
+        inset 0 0 8px rgba(0, 0, 0, 0.5), 
+        0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    aspect-ratio: 9 / 16; /* Matches your 1080x1920 image aspect ratio */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Inner thin accent border inside the gold frame */
+.gold-frame::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+/* Image Presentation and Setup */
+.gold-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid #222; /* Dark separator between image and gold */
+    
+    /* Forces sharp and clean rendering profiles */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Station Information Labels */
+.station-info {
+    padding-top: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+.station-info h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    letter-spacing: 0.5px;
+}
